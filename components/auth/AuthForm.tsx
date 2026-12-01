@@ -8,16 +8,11 @@ import { useRouter, Link } from "@/i18n/navigation";
 import { registerUser } from "@/app/actions/auth";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+const fieldClassName =
+  "h-10 rounded-md border-hairline bg-canvas px-3 text-sm text-ink shadow-ds-1 placeholder:text-mute focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-ink/10";
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const t = useTranslations("auth");
@@ -60,72 +55,80 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-sm">
-      <CardHeader>
-        <CardTitle className="text-2xl">{t(`${mode}.title`)}</CardTitle>
-        <CardDescription>{t(`${mode}.description`)}</CardDescription>
-      </CardHeader>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      {!isLogin && (
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="name" className="text-[13px] text-body">
+            {t("fields.name")}
+          </Label>
+          <Input
+            id="name"
+            name="name"
+            placeholder={t("fields.namePlaceholder")}
+            autoComplete="name"
+            className={fieldClassName}
+          />
+        </div>
+      )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <CardContent className="flex flex-col gap-4">
-          {!isLogin && (
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="name">{t("fields.name")}</Label>
-              <Input
-                id="name"
-                name="name"
-                placeholder={t("fields.namePlaceholder")}
-                autoComplete="name"
-              />
-            </div>
-          )}
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="email" className="text-[13px] text-body">
+          {t("fields.email")}
+        </Label>
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          placeholder={t("fields.emailPlaceholder")}
+          autoComplete="email"
+          required
+          className={fieldClassName}
+        />
+      </div>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="email">{t("fields.email")}</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder={t("fields.emailPlaceholder")}
-              autoComplete="email"
-              required
-            />
-          </div>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="password" className="text-[13px] text-body">
+          {t("fields.password")}
+        </Label>
+        <Input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete={isLogin ? "current-password" : "new-password"}
+          required
+          minLength={8}
+          placeholder={t("fields.passwordPlaceholder")}
+          className={fieldClassName}
+        />
+        <p className="font-mono text-[10px] tracking-[0.04em] text-mute uppercase">
+          {t("fields.passwordHint")}
+        </p>
+      </div>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="password">{t("fields.password")}</Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete={isLogin ? "current-password" : "new-password"}
-              required
-              minLength={8}
-            />
-          </div>
+      {error && (
+        <Alert variant="destructive" className="rounded-md">
+          <AlertCircle />
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
 
-          {error && (
-            <Alert variant="destructive">
-              <AlertCircle />
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
-        </CardContent>
+      <Button
+        type="submit"
+        disabled={isPending}
+        className="mt-1 h-11 w-full cursor-pointer rounded-pill bg-primary text-sm text-primary-foreground shadow-ds-2 hover:bg-primary/85"
+      >
+        {isPending && <Loader2 className="animate-spin" />}
+        {t(`${mode}.submit`)}
+      </Button>
 
-        <CardFooter className="flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={isPending}>
-            {isPending && <Loader2 className="animate-spin" />}
-            {t(`${mode}.submit`)}
-          </Button>
-
-          <Link
-            href={isLogin ? "/register" : "/login"}
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-          >
-            {t(`${mode}.switch`)}
-          </Link>
-        </CardFooter>
-      </form>
-    </Card>
+      <p className="text-center text-sm text-body">
+        <Link
+          href={isLogin ? "/register" : "/login"}
+          className="font-medium text-ink underline-offset-4 hover:underline"
+        >
+          {t(`${mode}.switch`)}
+        </Link>
+      </p>
+    </form>
   );
 }

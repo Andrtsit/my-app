@@ -3,7 +3,6 @@
 import { flushSync } from "react-dom";
 import { useTheme } from "@wrksz/themes/client";
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -54,14 +53,14 @@ export default function ThemeToggle() {
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
       aria-label="Toggle theme"
       onClick={toggle}
+      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-canvas-soft-2 hover:text-ink"
     >
-      <Sun className="h-5 w-5 dark:hidden" />
-      <Moon className="hidden h-5 w-5 dark:block" />
-    </Button>
+      <Sun className="size-4 dark:hidden" />
+      <Moon className="hidden size-4 dark:block" />
+    </button>
   );
 }

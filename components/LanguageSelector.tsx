@@ -1,23 +1,24 @@
-'use client';
+"use client";
 
-import { useTransition } from 'react';
-import { useLocale } from 'next-intl';
-import { useRouter, usePathname } from '@/i18n/navigation';
-import { routing } from '@/i18n/routing';
+import { useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter, usePathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 
 const LABELS: Record<string, string> = {
-  el: 'Ελληνικά',
-  en: 'English',
+  el: "Ελληνικά",
+  en: "English",
 };
 
 export default function LanguageSelector() {
+  const t = useTranslations("nav");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -32,7 +33,11 @@ export default function LanguageSelector() {
 
   return (
     <Select value={locale} onValueChange={handleChange} disabled={isPending}>
-      <SelectTrigger size="sm" className="w-36" aria-label="Language">
+      <SelectTrigger
+        size="sm"
+        aria-label={t("language")}
+        className="h-8 w-28 rounded-md border-hairline bg-canvas text-[13px] text-ink shadow-none"
+      >
         <SelectValue>{(value: string) => LABELS[value] ?? value}</SelectValue>
       </SelectTrigger>
       <SelectContent className="min-w-(--anchor-width)">

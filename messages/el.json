@@ -1,42 +1,247 @@
 {
   "metadata": {
-    "title": "My App - Φρέσκια πίτσα, γρήγορα",
-    "description": "Παράγγειλε φρέσκια πίτσα online και παρέλαβέ την γρήγορα."
+    "title": "my.app — Το κατάστημα που ταξιδεύει μόνο του",
+    "description": "Ένα storefront με server rendering, edge caching, άμεση πλοήγηση και ένα design system που δεν σε εμποδίζει."
   },
-  "homepage": {
-    "h1": "Φρέσκια πίτσα, γρήγορα.",
-    "p": "Διάλεξε τις αγαπημένες σου γεύσεις από το μενού και άσε τα υπόλοιπα σε εμάς.",
-    "link": "Δες το μενού"
+  "nav": {
+    "home": "Αρχική",
+    "catalog": "Κατάλογος",
+    "features": "Δυνατότητες",
+    "pricing": "Τιμές",
+    "login": "Σύνδεση",
+    "signup": "Εγγραφή",
+    "logout": "Αποσύνδεση",
+    "menu": "Μενού",
+    "closeMenu": "Κλείσιμο μενού",
+    "language": "Γλώσσα"
+  },
+  "home": {
+    "hero": {
+      "badge": "Δημόσιο beta",
+      "title": "Χτίσε ένα κατάστημα που ταξιδεύει μόνο του.",
+      "body": "Server-rendered storefront, edge caching, άμεση πλοήγηση και ένα design system που μένει έξω από τον δρόμο σου.",
+      "primary": "Δες τη συλλογή",
+      "secondary": "Δημιούργησε λογαριασμό",
+      "caption": "24 προϊόντα έτοιμα · Χωρίς κάρτα"
+    },
+    "logos": {
+      "label": "Ομάδες που στέλνουν στο edge"
+    },
+    "features": {
+      "eyebrow": "Πλατφόρμα",
+      "title": "Ό,τι χρειάζεσαι για να στείλεις.",
+      "body": "Caching, rendering και δεδομένα κάτω από ένα μοντέλο.",
+      "items": {
+        "cache": {
+          "title": "Caching χωρίς ρυθμίσεις",
+          "body": "Το `use cache` κρατά τα στατικά κομμάτια ζεστά και αφήνει τα υπόλοιπα να ρέουν."
+        },
+        "edge": {
+          "title": "Rendering στην άκρη",
+          "body": "Κάθε σελίδα καταλόγου είναι prerendered στο build, με άμεση πλοήγηση."
+        },
+        "data": {
+          "title": "Δεδομένα με τύπους",
+          "body": "Prisma, Postgres και server actions σε ένα ενιαίο data layer."
+        }
+      }
+    },
+    "workloads": {
+      "eyebrow": "Pipeline",
+      "title": "Ένα μοντέλο υπολογισμού για κάθε workload.",
+      "body": "Από το πρώτο build μέχρι το επόμενο deploy, η ίδια διαδρομή κάθε φορά.",
+      "bullets": {
+        "one": "48 routes prerendered σε κάθε build",
+        "two": "Cache tags για ακριβή invalidation",
+        "three": "Ένα deploy, παγκόσμια άκρη"
+      },
+      "cta": "Δες τον κατάλογο",
+      "stats": {
+        "routes": "routes",
+        "build": "build",
+        "cache": "cache hits"
+      }
+    },
+    "catalog": {
+      "eyebrow": "Κατάλογος",
+      "title": "Ξεκίνα από τη συλλογή.",
+      "body": "Μερικά από τα προϊόντα που έρχονται με το demo — όλα prerendered, όλα cached.",
+      "viewAll": "Δες και τα {count} προϊόντα"
+    },
+    "pricing": {
+      "eyebrow": "Τιμές",
+      "title": "Απλές τιμές. Χωρίς εκπλήξεις.",
+      "body": "Ξεκίνα δωρεάν και ανέβα όταν μεγαλώσει το κατάστημα.",
+      "popular": "Δημοφιλέστερο",
+      "note": "Χωρίς κάρτα · Ακύρωση όποτε θέλεις",
+      "tiers": {
+        "hobby": {
+          "name": "Hobby",
+          "description": "Για το πρώτο σου storefront.",
+          "price": "€0",
+          "period": "/ μήνα",
+          "features": [
+            "1 project",
+            "100 GB bandwidth",
+            "Community support"
+          ],
+          "cta": "Ξεκίνα δωρεάν"
+        },
+        "pro": {
+          "name": "Pro",
+          "description": "Για ομάδες που στέλνουν κάθε μέρα.",
+          "price": "€20",
+          "period": "/ μήνα",
+          "features": [
+            "Άπειρα projects",
+            "1 TB bandwidth",
+            "Preview deployments",
+            "Priority support"
+          ],
+          "cta": "Ξεκίνα δωρεάν"
+        },
+        "scale": {
+          "name": "Scale",
+          "description": "Για κατάστημα σε κλίμακα.",
+          "price": "Custom",
+          "period": "/ έτος",
+          "features": [
+            "Dedicated support",
+            "SLA 99.99%",
+            "SSO & audit logs",
+            "Custom regions"
+          ],
+          "cta": "Μίλα μαζί μας"
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Έτοιμος;",
+      "title": "Στείλε το επόμενο κατάστημα σήμερα.",
+      "body": "Ένα build, 48 routes, μηδέν config. Το υπόλοιπο είναι δικό σου.",
+      "primary": "Δημιούργησε λογαριασμό",
+      "secondary": "Περιήγηση καταλόγου"
+    }
   },
   "menu": {
-    "title": "Μενού",
-    "productCount": "{count, plural, one {# προϊόν} other {# προϊόντα}}"
+    "eyebrow": "Κατάλογος",
+    "title": "Όλα στο κατάστημα.",
+    "body": "Είκοσι τέσσερα προϊόντα, δύο γλώσσες, ένα cache. Διάλεξε μερικά και πρόσθεσέ τα στο καλάθι.",
+    "productCount": "{count, plural, one {# προϊόν} other {# προϊόντα}}",
+    "empty": {
+      "title": "Δεν υπάρχουν προϊόντα ακόμα.",
+      "body": "Τρέξε το seed για να γεμίσεις τον κατάλογο."
+    }
   },
   "product": {
-    "backToMenu": "Πίσω στο μενού"
+    "backToMenu": "Πίσω στον κατάλογο",
+    "eyebrow": "Προϊόν — {sku}",
+    "taxNote": "με ΦΠΑ",
+    "inStock": "Διαθέσιμο",
+    "specs": {
+      "freeShipping": "Δωρεάν αποστολή",
+      "returns": "Επιστροφή σε 30 ημέρες",
+      "carbon": "Ουδέτερο αποτύπωμα άνθρακα"
+    },
+    "details": {
+      "sku": "SKU",
+      "category": "Κατηγορία",
+      "categoryValue": "Καθημερινά είδη",
+      "availability": "Διαθεσιμότητα"
+    },
+    "related": {
+      "eyebrow": "Περισσότερα",
+      "title": "Από την ίδια συλλογή.",
+      "viewAll": "Δες τα όλα"
+    }
+  },
+  "cart": {
+    "openCart": "Άνοιγμα καλαθιού ({count, plural, =0 {άδειο} one {# τεμ.} other {# τεμ.}})",
+    "add": "Προσθήκη",
+    "addToCart": "Προσθήκη στο καλάθι",
+    "eyebrow": "Καλάθι",
+    "title": "Το καλάθι σου.",
+    "itemCount": "{count, plural, one {# τεμ.} other {# τεμ.}}",
+    "delivery": "Παράδοση",
+    "takeaway": "Παραλαβή",
+    "clear": "Καθάρισμα",
+    "unit": "τεμ.",
+    "decrease": "Μείωση ποσότητας",
+    "increase": "Αύξηση ποσότητας",
+    "remove": "Αφαίρεση",
+    "summary": "Σύνοψη",
+    "subtotal": "Υποσύνολο",
+    "shipping": "Αποστολή",
+    "free": "Δωρεάν",
+    "total": "Σύνολο",
+    "checkout": "Ολοκλήρωση αγοράς",
+    "checkoutNote": "Demo — η πληρωμή είναι απενεργοποιημένη",
+    "emptyTitle": "Το καλάθι είναι άδειο.",
+    "emptyBody": "Πρόσθεσε κάτι από τη συλλογή και θα εμφανιστεί εδώ.",
+    "emptyCta": "Περιήγηση καταλόγου"
   },
   "auth": {
+    "backToStore": "← Πίσω στο κατάστημα",
     "login": {
-      "title": "Καλώς ήρθες ξανά",
-      "description": "Συνδέσου για να κρατήσεις το καλάθι και τις παραγγελίες σου.",
+      "eyebrow": "Σύνδεση",
+      "title": "Καλώς ήρθες πίσω.",
+      "description": "Συνδέσου για να κρατήσεις το καλάθι σου.",
       "submit": "Σύνδεση",
-      "switch": "Δεν έχεις λογαριασμό; Εγγραφή"
+      "switch": "Χωρίς λογαριασμό; Εγγραφή"
     },
     "register": {
-      "title": "Δημιουργία λογαριασμού",
-      "description": "Εγγράψου για να ξεκινήσεις τις παραγγελίες σου.",
+      "eyebrow": "Εγγραφή",
+      "title": "Δημιούργησε λογαριασμό.",
+      "description": "Ένα βήμα πριν την πρώτη σου παραγγελία.",
       "submit": "Δημιουργία λογαριασμού",
-      "switch": "Έχεις ήδη λογαριασμό; Σύνδεση"
+      "switch": "Έχεις λογαριασμό; Σύνδεση"
     },
     "fields": {
       "name": "Όνομα",
       "namePlaceholder": "Το όνομά σου",
       "email": "Email",
       "emailPlaceholder": "you@example.com",
-      "password": "Κωδικός"
+      "password": "Κωδικός",
+      "passwordPlaceholder": "Τουλάχιστον 8 χαρακτήρες",
+      "passwordHint": "Τουλάχιστον 8 χαρακτήρες"
     },
     "errors": {
       "invalidCredentials": "Λάθος email ή κωδικός"
+    },
+    "aside": {
+      "eyebrow": "Χτισμένο στο edge",
+      "quote": "«Κάθε σελίδα prerendered. Κάθε πλοήγηση άμεση.»",
+      "author": "— η ομάδα του my.app",
+      "points": {
+        "one": "Static by default με use cache",
+        "two": "Δύο γλώσσες, ένα build",
+        "three": "Καλάθι που επιβιώνει στο refresh"
+      }
     }
+  },
+  "footer": {
+    "tagline": "Ένα storefront demo με πραγματικό design system, edge caching και ελάχιστο θόρυβο.",
+    "status": "Όλα λειτουργούν",
+    "product": "Προϊόν",
+    "platform": "Πλατφόρμα",
+    "account": "Λογαριασμός",
+    "workloads": "Workloads",
+    "showcase": "Συλλογή",
+    "createAccount": "Δημιουργία λογαριασμού",
+    "cart": "Καλάθι",
+    "rights": "Με επιφύλαξη παντός δικαιώματος.",
+    "built": "Φτιαγμένο με Next.js 16 · Cached at the edge"
+  },
+  "errors": {
+    "eyebrow": "Σφάλμα",
+    "title": "Κάτι πήγε στραβά.",
+    "body": "Η σελίδα δεν φόρτωσε όπως έπρεπε. Δοκίμασε ξανά.",
+    "retry": "Δοκίμασε ξανά",
+    "home": "Πίσω στην αρχή"
+  },
+  "notFound": {
+    "title": "Η σελίδα δεν βρέθηκε.",
+    "body": "Ο σύνδεσμος μπορεί να είναι παλιός ή η σελίδα να μετακινήθηκε.",
+    "cta": "Πίσω στην αρχή"
   }
 }

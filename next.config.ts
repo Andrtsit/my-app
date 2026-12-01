@@ -1,14 +1,12 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from 'next-intl/plugin';
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  experimental : { 
-    globalNotFound : true
+  experimental: {
+    globalNotFound: true,
   },
-  cacheComponents: true,  
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
-  },
+  // Keep every public route prerendered; data is cached with `use cache`.
+  cacheComponents: true,
 };
 
 const withNextIntl = createNextIntlPlugin();
