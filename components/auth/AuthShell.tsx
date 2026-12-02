@@ -1,10 +1,17 @@
 import { Check } from "lucide-react";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import AuthForm from "./AuthForm";
 
 async function AuthShell({ mode }: { mode: "login" | "register" }) {
+  // Read OAuth env vars at request time instead of baking them in at build.
+  await connection();
+
   const t = await getTranslations("auth");
+  const googleEnabled = Boolean(
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+  );
 
   return (
     <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
@@ -23,7 +30,7 @@ async function AuthShell({ mode }: { mode: "login" | "register" }) {
           </p>
 
           <div className="mt-8">
-            <AuthForm mode={mode} />
+            <AuthForm mode={mode} googleEnabled={googleEnabled} />
           </div>
 
           <p className="mt-8 text-center">

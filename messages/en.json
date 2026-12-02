@@ -196,6 +196,10 @@
       "submit": "Create account",
       "switch": "Have an account? Log in"
     },
+    "oauth": {
+      "google": "Continue with Google",
+      "or": "or"
+    },
     "fields": {
       "name": "Name",
       "namePlaceholder": "Your name",
