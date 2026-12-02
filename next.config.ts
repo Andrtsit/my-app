@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   },
   // Keep every public route prerendered; data is cached with `use cache`.
   cacheComponents: true,
+  partialPrefetching: true,
 };
 
 const withNextIntl = createNextIntlPlugin();
